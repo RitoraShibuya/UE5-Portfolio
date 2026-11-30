@@ -28,6 +28,8 @@ protected:
 	int32 SignalNeed = 1;
 private:
 	int32 SignalCount = 0;
+
+	bool IsOpen = false;
 public:
 	// Sets default values for this actor's properties
 	ADoorBase();
@@ -42,6 +44,8 @@ protected:
 
 	virtual void OnSignal(AActor* InteractActor);
 public:
-
+	void SetOpen(bool bNewOpen) {
+		IsOpen = bNewOpen;
+	}
 
 };

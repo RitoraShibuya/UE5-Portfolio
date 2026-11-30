@@ -38,7 +38,7 @@ void ALever::Tick(float DeltaTime)
 void ALever::OnInteract(AActor* InteractActor) {
 	if (State == SwitchState::Off)
 	{
-		State = SwitchState::On;
+		SetState(true);
 
 		MeshComponent->AddRelativeRotation(FRotator(0.0, 0.0, -180.0).Quaternion());
 

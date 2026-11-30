@@ -51,7 +51,7 @@ void ASwitch::OnBoxBeginOverlap(
 	if (OtherActor->GetClass() == CheckObject) {
 		if (State == SwitchState::Off)
 		{
-			State = SwitchState::On;
+			SetState(true);
 			MeshComponent->SetOverlayMaterial(DynamicInstance);
 			DynamicInstance->SetVectorParameterValue(
 				FName(ParamName),

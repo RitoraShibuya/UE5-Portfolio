@@ -8,6 +8,7 @@
 #include "EndTile.h"
 #include "InteractableSignalActorBase.h"
 #include "DoorBase.h"
+#include "MapSaveDataSubsystem.h"
 
 // Sets default values
 AMapGenerator::AMapGenerator()
@@ -21,7 +22,15 @@ AMapGenerator::AMapGenerator()
 void AMapGenerator::BeginPlay()
 {
 	Super::BeginPlay();
-	GenerateMapArray();
+	UMapSaveDataSubsystem* Subsystem = Cast<UMapSaveDataSubsystem>(GetWorld()->GetGameInstance());
+	if (Subsystem) {
+		if (Subsystem->GetHasSaveData()) {
+			MapArrayInfo = Subsystem->GetMapSaveData();
+		}
+	}
+	else {
+		GenerateMapArray();
+	}
 	GenerateMap();
 }
 
@@ -195,6 +204,11 @@ void AMapGenerator::GenerateMapArray() {
 		CurrentDirection = Next.Direction;
 		MapArrayInfo.Add(FMapArrayInfo(CurrentPos, CurrentType, CurrentDirection));
 	}
+
+	UMapSaveDataSubsystem* Subsystem = Cast<UMapSaveDataSubsystem>(GetWorld()->GetGameInstance());
+	if (Subsystem) {
+		Subsystem->SetMapSaveData(MapArrayInfo);
+	}
 }
 
 FNextInfo AMapGenerator::GetNextCandidate(FVector2D Pos, ETileDirectionType Direction) {
@@ -345,8 +359,19 @@ void AMapGenerator::GenerateMap() {
 		}
 	}
 
-	if (Start&&End) {
-		End->GetSignalActor()->AddGimmick(Start->GetDoor());
+	if (Start && End) {
+		ADoorBase* StartDoor = Start->GetDoor();
+		AInteractableSignalActorBase* EndGimmick = End->GetSignalActor();
+		if (StartDoor && EndGimmick) {
+			EndGimmick->AddGimmick(StartDoor);
+
+			UMapSaveDataSubsystem* Subsystem = Cast<UMapSaveDataSubsystem>(GetWorld()->GetGameInstance());
+			if (Subsystem) {
+				Subsystem->SetStartDoor(StartDoor);
+				Subsystem->SetEndGimmick(EndGimmick);
+			}
+		}
+
 	}
 
 }

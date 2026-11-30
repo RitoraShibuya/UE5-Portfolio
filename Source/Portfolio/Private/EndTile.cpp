@@ -4,6 +4,7 @@
 #include "EndTile.h"
 #include "Components/ChildActorComponent.h"
 #include "InteractableSignalActorBase.h"
+#include "MapSaveDataSubsystem.h"
 
 AEndTile::AEndTile() {
 	SignalActorComponent = CreateDefaultSubobject<UChildActorComponent>(TEXT("ChildActor"));
@@ -12,8 +13,6 @@ AEndTile::AEndTile() {
 
 void AEndTile::BeginPlay() {
 	Super::BeginPlay();
-
-
 }
 
 AInteractableSignalActorBase* AEndTile::GetSignalActor() {

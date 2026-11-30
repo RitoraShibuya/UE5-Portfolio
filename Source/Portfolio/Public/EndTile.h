@@ -9,6 +9,7 @@
 
 class UChildActorComponent;
 class AInteractableSignalActorBase;
+
 /**
  *
  */
@@ -18,7 +19,6 @@ class PORTFOLIO_API AEndTile : public ATileBase
 	GENERATED_BODY()
 
 private:
-
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<UChildActorComponent> SignalActorComponent;
 

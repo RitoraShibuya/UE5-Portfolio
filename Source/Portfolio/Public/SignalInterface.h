@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
+#include "InteractInterface.h"
 #include "SignalInterface.generated.h"
 
 // This class does not need to be modified.
@@ -12,6 +13,7 @@ class USignalInterface : public UInterface
 {
 	GENERATED_BODY()
 };
+
 
 /**
  * 

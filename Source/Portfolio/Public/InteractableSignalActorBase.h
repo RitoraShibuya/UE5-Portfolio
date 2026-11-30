@@ -5,7 +5,9 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "InteractInterface.h"
+#include "Delegates/Delegate.h"
 #include "InteractableSignalActorBase.generated.h"
+
 
 UENUM()
 enum class SwitchState : uint8
@@ -13,6 +15,8 @@ enum class SwitchState : uint8
 	Off,
 	On
 };
+
+DECLARE_DELEGATE_OneParam(FOnStateChange, bool);
 
 UCLASS()
 class PORTFOLIO_API AInteractableSignalActorBase : public AActor, public IInteractInterface
@@ -22,7 +26,6 @@ protected:
 	UPROPERTY()
 	TObjectPtr<USceneComponent> Root;
 
-protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Portfolio")
 	TObjectPtr<UStaticMeshComponent> MeshComponent;
 
@@ -42,8 +45,11 @@ protected:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 public:
+	void SetState(bool bNewInteract);
+
 	virtual bool CanInteract() override;
 
 	void AddGimmick(AActor* NewGimmick);
 
+	FOnStateChange OnStateChange;
 };

@@ -37,7 +37,9 @@ void ADoorBase::OnSignal(AActor* InteractActor) {
 }
 
 void ADoorBase::Open() {
-	OpenMesh();
+	if (!IsOpen) {
+		OpenMesh();
+	}
 }
 
 void ADoorBase::OpenMesh() {
