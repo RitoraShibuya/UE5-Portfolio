@@ -22,6 +22,8 @@ UCLASS()
 class PORTFOLIO_API AInteractableSignalActorBase : public AActor, public IInteractInterface
 {
 	GENERATED_BODY()
+public:
+	FOnStateChange OnStateChange;
 protected:
 	UPROPERTY()
 	TObjectPtr<USceneComponent> Root;
@@ -34,6 +36,23 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Portfolio")
 	SwitchState State = SwitchState::Off;
+
+	UPROPERTY(EditAnywhere, Category = "Portfolio")
+	UMaterialInterface* OverlayMaterial;
+
+
+	UPROPERTY(EditAnywhere, Category = "Portfolio")
+	FLinearColor OffColor;
+
+	UPROPERTY(EditAnywhere, Category = "Portfolio")
+	FLinearColor OnColor;
+
+	UPROPERTY(EditAnywhere, Category = "Portfolio")
+	FName ParamName;
+
+private:
+	UMaterialInstanceDynamic* DynamicInstance;
+
 public:
 	// Sets default values for this actor's properties
 	AInteractableSignalActorBase();
@@ -50,6 +69,4 @@ public:
 	virtual bool CanInteract() override;
 
 	void AddGimmick(AActor* NewGimmick);
-
-	FOnStateChange OnStateChange;
 };

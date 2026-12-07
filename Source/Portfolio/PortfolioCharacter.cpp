@@ -75,24 +75,28 @@ void APortfolioCharacter::Tick(float DeltaTime) {
 				Interact->OnEndFocus();
 			}
 			HitActor = UpdateActor;
-			if (IInteractInterface* Interact = Cast<IInteractInterface>(HitActor)) {
+			if (IInteractInterface* Interact = Cast<IInteractInterface>(UpdateActor)) {
 				if (Interact->CanInteract()) {
 					Interact->OnBeginFocus();
 				}
 			}
 		}
 	}
+	else {
+		if (IInteractInterface* Interact = Cast<IInteractInterface>(HitActor)) {
+			Interact->OnEndFocus();
+		}
+		HitActor = NULL;
+	}
 	switch (CurrentState)
 	{
 	case EPlayerState::None:
 		break;
 	case EPlayerState::Pickup:
-
 		PhysicsComponent->SetTargetLocationAndRotation(
 			End,
 			GetActorRotation()
 		);
-
 		break;
 	default:
 		break;
@@ -184,11 +188,11 @@ void APortfolioCharacter::DoInteract()
 	case EPlayerState::None:
 	{
 		if (!HitActor) {
-			return;
+			break;
 		}
 		if (IInteractInterface* Interact = Cast<IInteractInterface>(HitActor)) {
 			if (!Interact->CanInteract()) {
-				return;
+				break;
 			}
 			if (IPickupInterface* Pickup = Cast<IPickupInterface>(HitActor)) {
 				PhysicsComponent->GrabComponentAtLocationWithRotation(
@@ -199,15 +203,28 @@ void APortfolioCharacter::DoInteract()
 				);
 				Pickup->OnPickup(this);
 				CurrentState = EPlayerState::Pickup;
+				Interact->OnEndFocus();
 			}
 			else {
 				Interact->OnInteract(this);
 			}
-			Interact->OnEndFocus();
 		}
 	}
 	break;
 	case EPlayerState::Pickup:
+		UPrimitiveComponent* GrabbedComp = PhysicsComponent->GetGrabbedComponent();
+		if (!GrabbedComp) {
+			break;
+		}
+
+		AActor* CompOwner = GrabbedComp->GetOwner();
+		if (!CompOwner) {
+			break;
+		}
+
+		if (IPickupInterface* Pickup = Cast<IPickupInterface>(CompOwner)) {
+			Pickup->OnDrop();
+		}
 		PhysicsComponent->ReleaseComponent();
 		CurrentState = EPlayerState::None;
 		break;

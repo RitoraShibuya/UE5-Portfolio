@@ -40,7 +40,7 @@ void ALever::OnInteract(AActor* InteractActor) {
 	{
 		SetState(true);
 
-		MeshComponent->AddRelativeRotation(FRotator(0.0, 0.0, -180.0).Quaternion());
+		MeshComponent->AddRelativeRotation(SwitchOnRotation.Quaternion());
 
 		for (AActor* Gimmick : Gimmicks) {
 			if (ISignalInterface* Interface = Cast<ISignalInterface>(Gimmick)) {

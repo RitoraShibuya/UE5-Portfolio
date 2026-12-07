@@ -24,13 +24,6 @@ ASwitch::ASwitch()
 void ASwitch::BeginPlay()
 {
 	Super::BeginPlay();
-
-	DynamicInstance = UMaterialInstanceDynamic::Create(OverlayMaterial, this);
-	MeshComponent->SetOverlayMaterial(DynamicInstance);
-	DynamicInstance->SetVectorParameterValue(
-		FName(ParamName),
-		OffColor
-	);
 }
 
 // Called every frame
@@ -52,11 +45,6 @@ void ASwitch::OnBoxBeginOverlap(
 		if (State == SwitchState::Off)
 		{
 			SetState(true);
-			MeshComponent->SetOverlayMaterial(DynamicInstance);
-			DynamicInstance->SetVectorParameterValue(
-				FName(ParamName),
-				OnColor
-			);
 			for (AActor* Gimmick : Gimmicks) {
 				if (ISignalInterface* Interface = Cast<ISignalInterface>(Gimmick)) {
 					Interface->OnSignal(OtherActor);

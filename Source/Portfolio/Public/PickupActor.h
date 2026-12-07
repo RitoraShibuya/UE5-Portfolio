@@ -41,4 +41,8 @@ public:
 	virtual void OnBeginFocus() override;
 
 	virtual void OnEndFocus() override;
+
+	virtual void OnPickup(AActor* PickupActor)override;
+
+	virtual void OnDrop()override;
 };

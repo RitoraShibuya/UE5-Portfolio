@@ -28,21 +28,7 @@ private:
 
 	UPROPERTY(EditAnywhere, Category = "Portfolio")
 	TSubclassOf<AActor> CheckObject;
-
-	UMaterialInstanceDynamic* DynamicInstance;
 protected:
-	UPROPERTY(EditAnywhere, Category = "Portfolio")
-	UMaterialInterface* OverlayMaterial;
-
-
-	UPROPERTY(EditAnywhere, Category = "Portfolio")
-	FLinearColor OffColor;
-
-	UPROPERTY(EditAnywhere, Category = "Portfolio")
-	FLinearColor OnColor;
-
-	UPROPERTY(EditAnywhere, Category = "Portfolio")
-	FName ParamName;
 
 public:
 	// Sets default values for this actor's properties

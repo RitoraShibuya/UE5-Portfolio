@@ -53,3 +53,11 @@ void APickupActor::OnBeginFocus() {
 void APickupActor::OnEndFocus() {
 	WidgetComponent->SetVisibility(false);
 }
+
+void APickupActor::OnPickup(AActor* PickupActor) {
+	SetActorEnableCollision(false);
+}
+
+void APickupActor::OnDrop() {
+	SetActorEnableCollision(true);
+}

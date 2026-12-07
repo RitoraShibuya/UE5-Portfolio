@@ -18,6 +18,8 @@ private:
 	UPROPERTY(EditDefaultsOnly, Category = "Portfolio")
 	TObjectPtr<UWidgetComponent> WidgetComponent;
 
+	UPROPERTY(EditAnywhere, Category = "Portfolio")
+	FRotator SwitchOnRotation = FRotator(0.0, 0.0, -180.0);
 public:
 	// Sets default values for this actor's properties
 	ALever();

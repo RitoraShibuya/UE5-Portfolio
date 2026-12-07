@@ -24,6 +24,12 @@ void AInteractableSignalActorBase::BeginPlay()
 {
 	Super::BeginPlay();
 
+	DynamicInstance = UMaterialInstanceDynamic::Create(OverlayMaterial, this);
+	MeshComponent->SetOverlayMaterial(DynamicInstance);
+	DynamicInstance->SetVectorParameterValue(
+		FName(ParamName),
+		OffColor
+	);
 }
 
 // Called every frame
@@ -39,6 +45,14 @@ void AInteractableSignalActorBase::SetState(bool bNewInteract) {
 		OnStateChange.ExecuteIfBound(bNewInteract);
 		State = NewState;
 		if (bNewInteract) {
+			if (MeshComponent && DynamicInstance) {
+			MeshComponent->SetOverlayMaterial(DynamicInstance);
+			DynamicInstance->SetVectorParameterValue(
+				FName(ParamName),
+				OnColor
+			);
+			}
+
 			UMapSaveDataSubsystem* Subsystem = GetGameInstance()->GetSubsystem<UMapSaveDataSubsystem>();
 			if (Subsystem) {
 				Subsystem->AddSwitchOnGimmick(this);
