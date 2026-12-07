@@ -6,6 +6,6 @@
 void UMapSaveDataSubsystem::AddSwitchOnGimmick(AInteractableSignalActorBase* SignalActor) {
 	if (!SwitchOnGimmicks.Find(SignalActor)) {
 		SwitchOnGimmicks.Add(SignalActor);
-		UE_LOG(LogTemp, Warning, TEXT("アクター追加:%s"), *SignalActor->GetName());
 	}
+	UE_LOG(LogTemp, Warning, TEXT("アクター追加:%s"), *SignalActor->GetName());
 }

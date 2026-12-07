@@ -38,9 +38,11 @@ void AInteractableSignalActorBase::SetState(bool bNewInteract) {
 	if (NewState != State) {
 		OnStateChange.ExecuteIfBound(bNewInteract);
 		State = NewState;
-		UMapSaveDataSubsystem* Subsystem = Cast<UMapSaveDataSubsystem>(GetWorld()->GetGameInstance());
-		if (Subsystem) {
-			Subsystem->AddSwitchOnGimmick(this);
+		if (bNewInteract) {
+			UMapSaveDataSubsystem* Subsystem = GetGameInstance()->GetSubsystem<UMapSaveDataSubsystem>();
+			if (Subsystem) {
+				Subsystem->AddSwitchOnGimmick(this);
+			}
 		}
 	}
 };

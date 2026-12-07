@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Subsystems/Subsystem.h"
+#include "Subsystems/GameInstanceSubsystem.h"
 #include "TileInfo.h"
 #include "DoorBase.h"
 #include "InteractableSignalActorBase.h"
@@ -13,7 +13,7 @@
  * 
  */
 UCLASS()
-class PORTFOLIO_API UMapSaveDataSubsystem : public USubsystem
+class PORTFOLIO_API UMapSaveDataSubsystem : public UGameInstanceSubsystem
 {
 	GENERATED_BODY()
 private:
